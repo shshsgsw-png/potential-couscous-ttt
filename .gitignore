@@ -1,0 +1,53 @@
+!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TikTok Filter — Surprise</title>
+  <style>
+    body{font-family: Arial, sans-serif; margin:0; background:#111; color:#fff; display:flex; align-items:center; justify-content:center; height:100vh;}
+    .phone{width:360px; height:730px; background:#000; border-radius:28px; box-shadow:0 10px 30px rgba(0,0,0,0.6); position:relative; overflow:hidden;}
+    .topbar{height:56px; display:flex; align-items:center; padding:0 14px; gap:8px; background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);}
+    .screen{padding:12px; height:calc(100% - 56px); display:flex; align-items:center; justify-content:center; text-align:center; flex-direction:column;}
+    .bigmsg{font-size:22px; font-weight:700; padding:14px; background:rgba(255,255,255,0.05); border-radius:12px; max-width:86%;}
+    .btn{margin-top:18px; padding:10px 16px; border-radius:10px; background:#ff4057; color:#fff; cursor:pointer; border:none;}
+    .small{font-size:12px; margin-top:8px; opacity:0.8;}
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar"><div style="width:36px;height:36px;border-radius:50%;background:#222;"></div><div style="flex:1"></div><div class="small">TikTok</div></div>
+    <div class="screen">
+      <div id="msg" class="bigmsg">Yeni filterə xoş gəlmisən! Hazırsan?</div>
+      <button id="reveal" class="btn">Filter-i işə sal</button>
+      <div class="small">Qaydalar: zarafatdır — heç bir məlumat toplanmır.</div>
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      "Sən gecə pizza sifariş edəndə ən xoşbəxtsən 🍕",
+      "Sən gizli olaraq ulduzların melodiyasını oxuyursan ✨",
+      "Sənin super gücün — telefon batareyasını 10% saxlamaqdır⚡",
+      "Sənə görə dostların həmişə gülər 😊",
+      "Sənin sirr hobbisi: çaylara şəkər yox, bal əlavə etmək 🍯"
+    ];
+    const msg = document.getElementById('msg');
+    const btn = document.getElementById('reveal');
+
+    function randomReveal(){
+      btn.disabled = true;
+      msg.textContent = "Filter işləyir...";
+      setTimeout(()=>{
+        const m = messages[Math.floor(Math.random()*messages.length)];
+        msg.textContent = m;
+        btn.textContent = "Yenidən";
+        btn.disabled = false;
+      }, 1400);
+    }
+
+    btn.addEventListener('click', randomReveal);
+  </script>
+</body>
+</html>
+
